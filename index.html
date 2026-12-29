@@ -354,6 +354,25 @@
   .reg-note{margin-top:18px;font-size:.95rem;color:var(--muted);text-align:center}
   .reg-note a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
   .reg-msg{display:block;margin-top:14px;text-align:center;color:var(--red);font-weight:600;min-height:1.4em}
+  .reg-actions .btn[disabled]{opacity:.65;cursor:wait}
+  .reg-success{
+    overflow-y:auto;overscroll-behavior:contain;text-align:center;
+    padding:52px 48px calc(52px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .reg-success[hidden]{display:none}
+  .reg-success .check{
+    width:76px;height:76px;margin:0 auto 22px;border-radius:50%;
+    background:#0f7a3d;color:#fff;display:flex;align-items:center;justify-content:center;
+  }
+  .reg-success .check svg{width:38px;height:38px}
+  .reg-success h3{color:var(--navy);font-size:clamp(1.5rem,3vw,1.9rem);font-weight:600;outline:none}
+  .reg-success p{color:var(--muted);font-size:1.05rem;margin:14px auto 0;max-width:46ch}
+  .reg-success p strong{color:var(--ink)}
+  .reg-success .hero-ctas{justify-content:center;margin-top:30px}
+  @media (max-width:640px){
+    .reg-success{padding:40px 22px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .reg-success .hero-ctas .btn{flex:1 1 100%}
+  }
   .reg-group{grid-column:1/-1;margin-top:14px;padding-top:22px;border-top:2px solid var(--mist)}
   .reg-group:first-child{margin-top:0;padding-top:0;border-top:0}
   .reg-group h3{color:var(--navy);font-size:1.05rem;font-weight:600;letter-spacing:.06em}
@@ -882,7 +901,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
         Registrarme
       </button>
-      <p class="reg-invite-note">Toca «Registrarme» y se abre el formulario. Toma unos minutos y al enviar eliges: por correo o por WhatsApp.</p>
+      <p class="reg-invite-note">Toca «Registrarme» y se abre el formulario. Toma unos minutos: al enviar, tu registro me llega directo y te llega una confirmación a tu correo.</p>
     </div>
   </div>
 </section>
@@ -1050,8 +1069,9 @@
           <input id="reg-telefono" name="telefono" type="tel" autocomplete="tel" required placeholder="Tu número de contacto" />
         </div>
         <div class="field">
-          <label for="reg-correo">Correo</label>
-          <input id="reg-correo" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" />
+          <label for="reg-correo">Correo <span class="req" aria-hidden="true">*</span></label>
+          <input id="reg-correo" name="correo" type="email" autocomplete="email" required placeholder="tu@correo.com" />
+          <span class="hint">Ahí te llega la confirmación de tu registro.</span>
         </div>
         <div class="field">
           <label for="reg-apertura">Horario del negocio — apertura <span class="req" aria-hidden="true">*</span></label>
@@ -1113,13 +1133,13 @@
         <div class="field full">
           <label for="reg-mensaje">Mensaje</label>
           <textarea id="reg-mensaje" name="mensaje" placeholder="Cuéntame de tu negocio: qué vendes y qué quieres lograr."></textarea>
-          <span class="hint">Al enviar eliges: se abre tu correo con todos los datos listos para contacto@guarotonyc.com, o se abre WhatsApp con el mismo resumen.</span>
+          <span class="hint">Al presionar «Enviar registro», tus datos me llegan directo y te llega una confirmación a tu correo. Si prefieres, también puedes enviarlo por WhatsApp.</span>
         </div>
       </div>
       <div class="reg-actions">
-        <button class="btn btn-red" type="submit">
+        <button class="btn btn-red" type="submit" id="reg-submit">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-          Enviar registro por correo
+          <span id="reg-submit-label">Enviar registro</span>
         </button>
         <button class="btn btn-wa" type="button" id="reg-wa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.4 8.4 0 1 1 21 11.5Z"/></svg>
@@ -1129,6 +1149,18 @@
       <p class="reg-note">Correo de marca: <a href="mailto:contacto@guarotonyc.com">contacto@guarotonyc.com</a>. Los precios se conversan después de conocer tu negocio; no se cobran por esta página.</p>
       <span class="reg-msg" id="reg-msg" role="status" aria-live="polite"></span>
     </form>
+    <div class="reg-success" id="reg-success" hidden>
+      <div class="check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h3 id="reg-success-title" tabindex="-1">Registro recibido</h3>
+      <p><strong>Registro recibido. Te envié una confirmación a tu correo.</strong></p>
+      <p>Revisa tu bandeja de entrada — y también la carpeta de spam o promociones, por si acaso. Te escribo pronto para coordinar. — Evelio Goyo</p>
+      <div class="hero-ctas">
+        <button class="btn btn-red" type="button" id="reg-success-close">Cerrar</button>
+        <button class="btn btn-gold" type="button" id="reg-success-again">Registrar otro negocio</button>
+      </div>
+    </div>
 </dialog>
 
 <!-- ===== Contacto ===== -->
@@ -1273,7 +1305,7 @@
     // Si alguien llega con el enlace directo a #registro, se abre la ventana
     if (window.location.hash === '#registro') abrirRegistro(null);
 
-    // Registro de clientes: compone el correo o el WhatsApp con todos los datos
+    // Registro de clientes: envío directo con confirmación, o WhatsApp como alternativa
     var regForm = document.getElementById('reg-form');
     var regMsg = document.getElementById('reg-msg');
     function regVal(id) { return document.getElementById(id).value.trim(); }
@@ -1314,6 +1346,7 @@
         ['reg-estado', d.estado, 'el estado'],
         ['reg-zip', d.zip, 'el código ZIP'],
         ['reg-telefono', d.telefono, 'tu teléfono / WhatsApp'],
+        ['reg-correo', d.correo, 'tu correo, para enviarte la confirmación'],
         ['reg-apertura', d.apertura, 'la hora de apertura del negocio'],
         ['reg-cierre', d.cierre, 'la hora de cierre del negocio'],
         ['reg-horario', d.horario, 'tu horario disponible para grabación'],
@@ -1374,19 +1407,99 @@
         o(d.mensaje)
       ];
     }
+    var regSubmit = document.getElementById('reg-submit');
+    var regSubmitLabel = document.getElementById('reg-submit-label');
+    var regWa = document.getElementById('reg-wa');
+    var regSuccess = document.getElementById('reg-success');
+    var regEnviando = false;
+    function regMostrarFormulario() {
+      regSuccess.hidden = true;
+      regForm.hidden = false;
+    }
+    function regMostrarConfirmacion() {
+      regForm.hidden = true;
+      regSuccess.hidden = false;
+      document.getElementById('reg-success-title').focus();
+    }
+    document.getElementById('reg-success-close').addEventListener('click', cerrarRegistro);
+    document.getElementById('reg-success-again').addEventListener('click', function () {
+      regForm.reset();
+      regMsg.textContent = '';
+      regMostrarFormulario();
+      document.getElementById('reg-dialog-title').focus();
+    });
+    // Al cerrar tras un registro enviado, la ventana queda lista para el próximo.
+    regDialog.addEventListener('close', function () {
+      if (!regSuccess.hidden) {
+        regForm.reset();
+        regMsg.textContent = '';
+        regMostrarFormulario();
+      }
+    });
     regForm.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (regEnviando) return;
       var d = regDatos();
       if (!regValidar(d)) return;
-      var mailto = 'mailto:contacto@guarotonyc.com'
-        + '?subject=' + encodeURIComponent('Registro de cliente — ' + d.negocio)
-        + '&body=' + encodeURIComponent(regLineas(d).join('\n'));
-      regMsg.textContent = 'Se abrió tu correo con el registro listo para enviar. Si no se abrió, usa el botón de WhatsApp.';
-      var enlace = document.createElement('a');
-      enlace.href = mailto;
-      document.body.appendChild(enlace);
-      enlace.click();
-      enlace.remove();
+      function o(v) { return v || '—'; }
+      // Campos en orden: así llegan al correo de Guarotonyc.
+      var payload = {
+        '_subject': 'Registro de cliente — ' + d.negocio,
+        '_autoresponse': 'Gracias por registrarte en Guarotonyc. Recibí tus datos y te escribo pronto para coordinar. — Evelio Goyo, Guaro en New York',
+        '_template': 'table',
+        '_captcha': 'false',
+        'email': d.correo,
+        'Nombre y apellido': d.nombre,
+        'Nombre del negocio': d.negocio,
+        'Rubro': d.rubro,
+        'Servicio que le interesa': d.servicio,
+        'Redes sociales del negocio': o(d.redes),
+        'Cómo supo de Guarotonyc': o(d.origen),
+        '¿El negocio ya está vendiendo?': d.vendiendo,
+        '¿Tiene local físico?': d.local,
+        '¿Quién saldrá en cámara?': d.camara,
+        'Meta con las redes': d.meta,
+        '¿Ya ha pagado publicidad o manejo de redes antes?': d.publicidad,
+        '¿Tiene logo y fotos del negocio?': d.logo,
+        '¿Para cuándo quiere empezar?': d.inicio,
+        'Dirección del negocio': d.calle,
+        'Ciudad': d.ciudad,
+        'Estado': d.estado,
+        'ZIP': d.zip,
+        'Teléfono / WhatsApp': d.telefono,
+        'Correo': d.correo,
+        'Horario del negocio': 'Abre ' + d.apertura + ' — cierra ' + d.cierre,
+        'Días preferenciales para grabar': d.dias.join(', '),
+        'Horario disponible para grabación': d.horario,
+        'Método de pago preferido': d.pago,
+        'Mensaje': o(d.mensaje)
+      };
+      regEnviando = true;
+      regSubmit.disabled = true;
+      regWa.disabled = true;
+      regForm.setAttribute('aria-busy', 'true');
+      regSubmitLabel.textContent = 'Enviando…';
+      regMsg.textContent = '';
+      fetch('https://formsubmit.co/ajax/contacto@guarotonyc.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          var ok = res.ok && (data.success === true || data.success === 'true');
+          if (!ok) throw new Error('envio-no-confirmado');
+        });
+      }).then(function () {
+        regMostrarConfirmacion();
+      }).catch(function () {
+        regMsg.textContent = 'No se pudo enviar el registro en este momento. Inténtalo otra vez o envíalo con el botón de WhatsApp.';
+      }).then(function () {
+        regEnviando = false;
+        regSubmit.disabled = false;
+        regWa.disabled = false;
+        regForm.removeAttribute('aria-busy');
+        regSubmitLabel.textContent = 'Enviar registro';
+      });
     });
     document.getElementById('reg-wa').addEventListener('click', function () {
       var d = regDatos();
