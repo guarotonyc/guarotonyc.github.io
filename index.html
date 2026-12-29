@@ -276,8 +276,7 @@
   .conf-card p strong{color:#fff}
   .conf-card .btn{margin-top:24px;width:100%}
   .conf-card .mail-note{margin-top:16px;font-size:.95rem;color:#aeb9da;text-align:center}
-  .conf-card .mail-note b{color:#fff}
-  .conf-card .mail-note .soon{color:var(--gold);font-weight:600}
+  .conf-card .mail-note a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
   @media (max-width:860px){
     .conf{grid-template-columns:1fr;gap:36px}
     .conf-card{padding:30px 24px}
@@ -306,8 +305,7 @@
   }
   .pod-panel .hero-ctas{justify-content:center;margin-top:32px}
   .pod-panel .mail-note{margin-top:18px;font-size:.95rem;color:var(--muted)}
-  .pod-panel .mail-note b{color:var(--ink)}
-  .pod-panel .mail-note .soon{color:var(--red);font-weight:600}
+  .pod-panel .mail-note a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
   @media (max-width:640px){
     .pod-panel{padding:38px 24px}
     .pod-panel .hero-ctas .btn{flex:1 1 100%}
@@ -354,8 +352,7 @@
   .reg-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
   .reg-actions .btn{flex:1 1 220px}
   .reg-note{margin-top:18px;font-size:.95rem;color:var(--muted);text-align:center}
-  .reg-note b{color:var(--ink)}
-  .reg-note .soon{color:var(--red);font-weight:600}
+  .reg-note a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
   .reg-msg{display:block;margin-top:14px;text-align:center;color:var(--red);font-weight:600;min-height:1.4em}
   @media (max-width:640px){
     .reg-panel{padding:36px 22px}
@@ -388,12 +385,10 @@
   .contact p{max-width:58ch;margin:20px auto 0;color:#dbe2f7;font-size:1.08rem}
   .contact .hero-ctas{justify-content:center;margin-top:36px}
   .contact .mail-line{margin-top:28px;color:#aeb9da;font-size:.98rem}
-  .contact .mail-line button{
-    background:none;border:0;color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:8px 6px;min-height:38px;
+  .contact .mail-line a{
+    display:inline-flex;align-items:center;color:#fff;font-weight:700;padding:8px 6px;min-height:38px;
     text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;
   }
-  .contact .mail-line .soon{color:var(--gold);font-weight:600}
-  .copy-msg{display:block;margin-top:6px;color:var(--gold);font-weight:600;min-height:1.4em}
 
   /* ---------- Footer ---------- */
   footer{background:var(--navy);color:#aeb9da;border-top:1px solid rgba(255,255,255,.1);padding:60px 0 0}
@@ -676,7 +671,7 @@
         <h3>¿Quieres solicitar un espacio?</h3>
         <p>Escríbeme por WhatsApp y cuéntame de tu evento. Te respondo yo mismo, <strong>sin intermediarios</strong>.</p>
         <a class="btn btn-wa" href="https://wa.me/13472858315?text=Quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.4 8.4 0 1 1 21 11.5Z"/></svg>Escríbeme por WhatsApp</a>
-        <p class="mail-note">Correo de marca: <b>contacto@guarotonyc.com</b> <span class="soon">(en preparación)</span></p>
+        <p class="mail-note">Correo de marca: <a href="mailto:contacto@guarotonyc.com">contacto@guarotonyc.com</a></p>
       </div>
     </div>
   </div>
@@ -705,7 +700,7 @@
         <a class="btn btn-wa" href="https://wa.me/13472858315?text=Quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.4 8.4 0 1 1 21 11.5Z"/></svg>Escríbeme por WhatsApp</a>
         <a class="btn btn-gold" href="https://www.tiktok.com/@guarotonyc" target="_blank" rel="noopener">Ver mi TikTok</a>
       </div>
-      <p class="mail-note">Correo de marca: <b>contacto@guarotonyc.com</b> <span class="soon">(en preparación)</span></p>
+      <p class="mail-note">Correo de marca: <a href="mailto:contacto@guarotonyc.com">contacto@guarotonyc.com</a></p>
     </div>
   </div>
 </section>
@@ -831,7 +826,7 @@
         </button>
         <a class="btn btn-wa" href="https://wa.me/13472858315?text=Quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.4 8.4 0 1 1 21 11.5Z"/></svg>Escríbeme por WhatsApp</a>
       </div>
-      <p class="reg-note">El correo de marca <b>contacto@guarotonyc.com</b> está <span class="soon">en preparación</span>: si tu correo no se abre o prefieres, escríbeme por WhatsApp y pégame tus datos.</p>
+      <p class="reg-note">El correo de marca <a href="mailto:contacto@guarotonyc.com">contacto@guarotonyc.com</a>: si tu correo no se abre o prefieres, escríbeme por WhatsApp y pégame tus datos.</p>
       <span class="reg-msg" id="reg-msg" role="status" aria-live="polite"></span>
     </form>
   </div>
@@ -854,9 +849,7 @@
     </div>
     <p class="mail-line">
       Correo de marca:
-      <button type="button" id="copy-mail" title="Copiar correo">contacto@guarotonyc.com</button>
-      <span class="soon">(en preparación)</span>
-      <span class="copy-msg" id="copy-msg" role="status" aria-live="polite"></span>
+      <a href="mailto:contacto@guarotonyc.com">contacto@guarotonyc.com</a>
     </p>
   </div>
 </section>
@@ -908,7 +901,7 @@
           <li><a href="https://www.tiktok.com/@guarotonyc" target="_blank" rel="noopener">TikTok · @guarotonyc</a></li>
           <li><span class="foot-plain">Facebook · Evelio Goyo</span></li>
           <li><a href="https://www.youtube.com/@guarotonyc" target="_blank" rel="noopener">YouTube · @guarotonyc</a></li>
-          <li><span class="foot-plain">contacto@guarotonyc.com (en preparación)</span></li>
+          <li><a href="mailto:contacto@guarotonyc.com">contacto@guarotonyc.com</a></li>
         </ul>
       </div>
     </div>
@@ -931,20 +924,6 @@
         links.classList.remove('open');
         burger.setAttribute('aria-expanded', 'false');
         burger.setAttribute('aria-label', 'Abrir menú');
-      }
-    });
-
-    // Copiar correo
-    var copyBtn = document.getElementById('copy-mail');
-    var copyMsg = document.getElementById('copy-msg');
-    copyBtn.addEventListener('click', function () {
-      var email = 'contacto@guarotonyc.com';
-      function done() { copyMsg.textContent = 'Correo copiado.'; }
-      function fail() { copyMsg.textContent = email; }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(done, fail);
-      } else {
-        fail();
       }
     });
 
