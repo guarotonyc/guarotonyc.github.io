@@ -354,10 +354,41 @@
   .reg-note{margin-top:18px;font-size:.95rem;color:var(--muted);text-align:center}
   .reg-note a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
   .reg-msg{display:block;margin-top:14px;text-align:center;color:var(--red);font-weight:600;min-height:1.4em}
+  .reg-group{grid-column:1/-1;margin-top:14px;padding-top:22px;border-top:2px solid var(--mist)}
+  .reg-group:first-child{margin-top:0;padding-top:0;border-top:0}
+  .reg-group h3{color:var(--navy);font-size:1.05rem;font-weight:600;letter-spacing:.06em}
+  .reg-group p{margin:6px 0 0;color:var(--muted);font-size:.94rem}
+  .addr-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+  .addr-grid .subfield{display:flex;flex-direction:column;gap:7px}
+  .addr-grid .subfield span{font-size:.82rem;font-weight:600;color:var(--muted)}
+  .choice-grid{display:flex;flex-wrap:wrap;gap:10px}
+  .choice{position:relative}
+  .choice input{position:absolute;opacity:0;width:1px;height:1px}
+  .choice label{
+    display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:10px 18px;cursor:pointer;
+    border:2px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);
+    font-family:"Public Sans",sans-serif;font-weight:600;font-size:.95rem;text-transform:none;letter-spacing:0;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .choice label:hover{border-color:var(--gold)}
+  .choice input:focus-visible + label{outline:3px solid rgba(255,183,3,.55);outline-offset:2px}
+  .choice input:checked + label{background:var(--navy);border-color:var(--navy);color:#fff}
+  .choice .bonus-tag{
+    font-family:"Oswald",sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--gold);color:#231300;border-radius:999px;padding:2px 8px;
+  }
+  .bonus-note{
+    display:flex;gap:10px;align-items:flex-start;background:#fff6dd;border:2px solid var(--gold);
+    border-radius:12px;padding:14px 16px;color:#5c4300;font-weight:600;font-size:.97rem;
+  }
+  .bonus-note svg{width:21px;height:21px;flex:none;color:#9a6b00;margin-top:1px}
   @media (max-width:640px){
     .reg-panel{padding:36px 22px}
     .reg-grid{grid-template-columns:1fr}
     .reg-actions .btn{flex:1 1 100%}
+    .addr-grid{grid-template-columns:1fr 1fr}
+    .addr-grid .subfield:first-child{grid-column:1/-1}
+    .choice label{padding:10px 15px}
   }
 
   /* ---------- FAQ ---------- */
@@ -765,17 +796,21 @@
     </div>
     <form class="reg-panel reveal" id="reg-form" novalidate>
       <div class="reg-grid">
+        <div class="reg-group">
+          <h3>1. Tu negocio</h3>
+          <p>Los campos con <span style="color:var(--red);font-weight:700">*</span> son obligatorios.</p>
+        </div>
         <div class="field">
           <label for="reg-nombre">Nombre y apellido <span class="req" aria-hidden="true">*</span></label>
-          <input id="reg-nombre" name="nombre" type="text" autocomplete="name" required placeholder="Tu nombre" />
+          <input id="reg-nombre" name="nombre" type="text" autocomplete="name" required placeholder="Tu nombre y apellido" />
         </div>
         <div class="field">
           <label for="reg-negocio">Nombre del negocio <span class="req" aria-hidden="true">*</span></label>
           <input id="reg-negocio" name="negocio" type="text" autocomplete="organization" required placeholder="¿Cómo se llama tu negocio?" />
         </div>
         <div class="field">
-          <label for="reg-rubro">Rubro</label>
-          <input id="reg-rubro" name="rubro" type="text" list="rubros-list" placeholder="Restaurante, academia, tienda…" />
+          <label for="reg-rubro">Rubro <span class="req" aria-hidden="true">*</span></label>
+          <input id="reg-rubro" name="rubro" type="text" list="rubros-list" required placeholder="Restaurante, academia, tienda…" />
           <datalist id="rubros-list">
             <option value="Restaurante"></option>
             <option value="Academia de baile"></option>
@@ -789,34 +824,183 @@
           </datalist>
         </div>
         <div class="field">
-          <label for="reg-ciudad">Ciudad y estado</label>
-          <input id="reg-ciudad" name="ciudad" type="text" autocomplete="address-level2" placeholder="Ej.: Queens, NY" />
-        </div>
-        <div class="field">
-          <label for="reg-telefono">Teléfono / WhatsApp</label>
-          <input id="reg-telefono" name="telefono" type="tel" autocomplete="tel" placeholder="Tu número de contacto" />
-        </div>
-        <div class="field">
-          <label for="reg-correo">Correo</label>
-          <input id="reg-correo" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" />
-        </div>
-        <div class="field">
-          <label for="reg-redes">Redes sociales del negocio (usuario)</label>
-          <input id="reg-redes" name="redes" type="text" placeholder="@tunegocio" />
-        </div>
-        <div class="field">
-          <label for="reg-servicio">Servicio que te interesa</label>
-          <select id="reg-servicio" name="servicio">
+          <label for="reg-servicio">Servicio que te interesa <span class="req" aria-hidden="true">*</span></label>
+          <select id="reg-servicio" name="servicio" required>
             <option value="Manejo de redes para mi negocio">Manejo de redes</option>
             <option value="Publicidad por video">Publicidad por video</option>
             <option value="Conferencias">Conferencias</option>
             <option value="Entrevistas y podcast">Entrevistas y podcast</option>
           </select>
         </div>
+        <div class="field">
+          <label for="reg-redes">Redes sociales del negocio (usuario)</label>
+          <input id="reg-redes" name="redes" type="text" placeholder="@tunegocio (Instagram, TikTok…)" />
+        </div>
+        <div class="field">
+          <label for="reg-origen">¿Cómo supiste de Guarotonyc?</label>
+          <select id="reg-origen" name="origen">
+            <option value="">Selecciona una opción</option>
+            <option>Instagram</option>
+            <option>TikTok</option>
+            <option>Facebook</option>
+            <option>YouTube</option>
+            <option>Me lo recomendaron</option>
+            <option>Vi un video de un negocio</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reg-vendiendo">¿El negocio ya está vendiendo? <span class="req" aria-hidden="true">*</span></label>
+          <select id="reg-vendiendo" name="vendiendo" required>
+            <option value="">Selecciona una opción</option>
+            <option>Sí, ya está vendiendo</option>
+            <option>No, todavía no</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reg-local">¿Tiene local físico? <span class="req" aria-hidden="true">*</span></label>
+          <select id="reg-local" name="local" required>
+            <option value="">Selecciona una opción</option>
+            <option>Sí, tiene local físico</option>
+            <option>No tiene local físico</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reg-camara">¿Quién saldrá en cámara? <span class="req" aria-hidden="true">*</span></label>
+          <select id="reg-camara" name="camara" required>
+            <option value="">Selecciona una opción</option>
+            <option>El dueño / la dueña</option>
+            <option>Un empleado / una empleada</option>
+            <option>Aún no lo sé</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reg-meta">¿Cuál es tu meta con las redes? <span class="req" aria-hidden="true">*</span></label>
+          <select id="reg-meta" name="meta" required>
+            <option value="">Selecciona una opción</option>
+            <option>Más clientes</option>
+            <option>Más seguidores</option>
+            <option>Dar a conocer el negocio</option>
+            <option>Otra</option>
+          </select>
+          <span class="hint">Si elegiste «Otra», cuéntala en el mensaje al final.</span>
+        </div>
+        <div class="field">
+          <label for="reg-publicidad">¿Ya has pagado publicidad o manejo de redes antes? <span class="req" aria-hidden="true">*</span></label>
+          <select id="reg-publicidad" name="publicidad" required>
+            <option value="">Selecciona una opción</option>
+            <option>Sí</option>
+            <option>No</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="reg-logo">¿Tienes logo y fotos del negocio? <span class="req" aria-hidden="true">*</span></label>
+          <select id="reg-logo" name="logo" required>
+            <option value="">Selecciona una opción</option>
+            <option>Sí</option>
+            <option>No</option>
+            <option>En parte</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="reg-inicio">¿Para cuándo quieres empezar? <span class="req" aria-hidden="true">*</span></label>
+          <select id="reg-inicio" name="inicio" required>
+            <option value="">Selecciona una opción</option>
+            <option>Esta semana</option>
+            <option>Este mes</option>
+            <option>Solo estoy averiguando</option>
+          </select>
+        </div>
+
+        <div class="reg-group">
+          <h3>2. Dirección y contacto</h3>
+          <p>La dirección es para planificar la grabación en tu negocio.</p>
+        </div>
+        <div class="field full">
+          <label for="reg-calle">Dirección del negocio <span class="req" aria-hidden="true">*</span></label>
+          <input id="reg-calle" name="calle" type="text" autocomplete="street-address" required placeholder="Calle y número del negocio" />
+        </div>
+        <div class="field full">
+          <div class="addr-grid">
+            <div class="subfield">
+              <span><label for="reg-ciudad" style="font:inherit;text-transform:none;letter-spacing:0;color:inherit">Ciudad *</label></span>
+              <input id="reg-ciudad" name="ciudad" type="text" autocomplete="address-level2" required placeholder="Ej.: Queens" />
+            </div>
+            <div class="subfield">
+              <span><label for="reg-estado" style="font:inherit;text-transform:none;letter-spacing:0;color:inherit">Estado *</label></span>
+              <select id="reg-estado" name="estado" autocomplete="address-level1" required>
+                <option value="">—</option>
+                <option value="NY">NY</option>
+                <option value="NJ">NJ</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+            <div class="subfield">
+              <span><label for="reg-zip" style="font:inherit;text-transform:none;letter-spacing:0;color:inherit">ZIP *</label></span>
+              <input id="reg-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" required placeholder="ZIP" maxlength="10" />
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="reg-telefono">Teléfono / WhatsApp <span class="req" aria-hidden="true">*</span></label>
+          <input id="reg-telefono" name="telefono" type="tel" autocomplete="tel" required placeholder="Tu número de contacto" />
+        </div>
+        <div class="field">
+          <label for="reg-correo">Correo</label>
+          <input id="reg-correo" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" />
+        </div>
+        <div class="field">
+          <label for="reg-apertura">Horario del negocio — apertura <span class="req" aria-hidden="true">*</span></label>
+          <input id="reg-apertura" name="apertura" type="text" required placeholder="Ej.: 9:00 a. m." />
+        </div>
+        <div class="field">
+          <label for="reg-cierre">Horario del negocio — cierre <span class="req" aria-hidden="true">*</span></label>
+          <input id="reg-cierre" name="cierre" type="text" required placeholder="Ej.: 8:00 p. m." />
+          <span class="hint">Con esto planifico la grabación sin interrumpir tus horas fuertes.</span>
+        </div>
+
+        <div class="reg-group">
+          <h3>3. Grabación y pago</h3>
+          <p>Marca los días que prefieres para grabar y el horario que te funciona.</p>
+        </div>
+        <div class="field full">
+          <label id="dias-label">Días preferenciales para grabar <span class="req" aria-hidden="true">*</span></label>
+          <div class="choice-grid" role="group" aria-labelledby="dias-label" aria-describedby="bonus-note">
+            <span class="choice"><input type="checkbox" id="dia-lun" name="dias" value="Lunes" /><label for="dia-lun">Lunes</label></span>
+            <span class="choice"><input type="checkbox" id="dia-mar" name="dias" value="Martes" /><label for="dia-mar">Martes</label></span>
+            <span class="choice"><input type="checkbox" id="dia-mie" name="dias" value="Miércoles" /><label for="dia-mie">Miércoles</label></span>
+            <span class="choice"><input type="checkbox" id="dia-jue" name="dias" value="Jueves" /><label for="dia-jue">Jueves</label></span>
+            <span class="choice"><input type="checkbox" id="dia-vie" name="dias" value="Viernes" /><label for="dia-vie">Viernes</label></span>
+            <span class="choice"><input type="checkbox" id="dia-sab" name="dias" value="Sábado (con bonus, según disponibilidad)" /><label for="dia-sab">Sábado <span class="bonus-tag">Bonus</span></label></span>
+            <span class="choice"><input type="checkbox" id="dia-dom" name="dias" value="Domingo (con bonus, según disponibilidad)" /><label for="dia-dom">Domingo <span class="bonus-tag">Bonus</span></label></span>
+          </div>
+        </div>
+        <div class="field full">
+          <p class="bonus-note" id="bonus-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>Sábado y domingo con bonus, según disponibilidad.</span>
+          </p>
+        </div>
+        <div class="field">
+          <label for="reg-horario">Horario disponible para grabación <span class="req" aria-hidden="true">*</span></label>
+          <input id="reg-horario" name="horario" type="text" required placeholder="Ej.: después de las 5 p. m." />
+          <span class="hint">Escribe la hora o el rango que te funciona.</span>
+        </div>
+        <div class="field">
+          <label for="reg-pago">Método de pago preferido <span class="req" aria-hidden="true">*</span></label>
+          <select id="reg-pago" name="pago" required>
+            <option value="">Selecciona una opción</option>
+            <option>Zelle</option>
+            <option>Transferencia</option>
+            <option>Tarjeta</option>
+            <option>Efectivo</option>
+            <option>Otro</option>
+          </select>
+        </div>
         <div class="field full">
           <label for="reg-mensaje">Mensaje</label>
-          <textarea id="reg-mensaje" name="mensaje" placeholder="Cuéntame de tu negocio: qué vendes, dónde estás y qué quieres lograr."></textarea>
-          <span class="hint">Al enviar se abre tu correo con todos los datos listos para enviar a contacto@guarotonyc.com.</span>
+          <textarea id="reg-mensaje" name="mensaje" placeholder="Cuéntame de tu negocio: qué vendes y qué quieres lograr."></textarea>
+          <span class="hint">Al enviar eliges: se abre tu correo con todos los datos listos para contacto@guarotonyc.com, o se abre WhatsApp con el mismo resumen.</span>
         </div>
       </div>
       <div class="reg-actions">
@@ -824,9 +1008,12 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
           Enviar registro por correo
         </button>
-        <a class="btn btn-wa" href="https://wa.me/13472858315?text=Quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.4 8.4 0 1 1 21 11.5Z"/></svg>Escríbeme por WhatsApp</a>
+        <button class="btn btn-wa" type="button" id="reg-wa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+          Enviar registro por WhatsApp
+        </button>
       </div>
-      <p class="reg-note">El correo de marca <a href="mailto:contacto@guarotonyc.com">contacto@guarotonyc.com</a>: si tu correo no se abre o prefieres, escríbeme por WhatsApp y pégame tus datos.</p>
+      <p class="reg-note">Correo de marca: <a href="mailto:contacto@guarotonyc.com">contacto@guarotonyc.com</a>. Los precios se conversan después de conocer tu negocio; no se cobran por esta página.</p>
       <span class="reg-msg" id="reg-msg" role="status" aria-live="polite"></span>
     </form>
   </div>
@@ -927,44 +1114,128 @@
       }
     });
 
-    // Registro de clientes: compone un correo con los datos del formulario
+    // Registro de clientes: compone el correo o el WhatsApp con todos los datos
     var regForm = document.getElementById('reg-form');
     var regMsg = document.getElementById('reg-msg');
-    regForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      function val(id) { return document.getElementById(id).value.trim(); }
-      var nombre = val('reg-nombre');
-      var negocio = val('reg-negocio');
-      if (!nombre || !negocio) {
-        regMsg.textContent = 'Completa tu nombre y el nombre de tu negocio para enviar el registro.';
-        (!nombre ? document.getElementById('reg-nombre') : document.getElementById('reg-negocio')).focus();
-        return;
+    function regVal(id) { return document.getElementById(id).value.trim(); }
+    function regDatos() {
+      var dias = [];
+      var cajas = regForm.querySelectorAll('input[name="dias"]:checked');
+      for (var i = 0; i < cajas.length; i++) dias.push(cajas[i].value);
+      return {
+        nombre: regVal('reg-nombre'), negocio: regVal('reg-negocio'),
+        rubro: regVal('reg-rubro'), servicio: regVal('reg-servicio'),
+        redes: regVal('reg-redes'), origen: regVal('reg-origen'),
+        vendiendo: regVal('reg-vendiendo'), local: regVal('reg-local'),
+        camara: regVal('reg-camara'), meta: regVal('reg-meta'),
+        publicidad: regVal('reg-publicidad'), logo: regVal('reg-logo'),
+        inicio: regVal('reg-inicio'), calle: regVal('reg-calle'),
+        ciudad: regVal('reg-ciudad'), estado: regVal('reg-estado'),
+        zip: regVal('reg-zip'), telefono: regVal('reg-telefono'),
+        correo: regVal('reg-correo'), apertura: regVal('reg-apertura'),
+        cierre: regVal('reg-cierre'), dias: dias,
+        horario: regVal('reg-horario'), pago: regVal('reg-pago'),
+        mensaje: regVal('reg-mensaje')
+      };
+    }
+    function regValidar(d) {
+      var requeridos = [
+        ['reg-nombre', d.nombre, 'tu nombre y apellido'],
+        ['reg-negocio', d.negocio, 'el nombre de tu negocio'],
+        ['reg-rubro', d.rubro, 'el rubro de tu negocio'],
+        ['reg-vendiendo', d.vendiendo, 'si el negocio ya está vendiendo'],
+        ['reg-local', d.local, 'si tiene local físico'],
+        ['reg-camara', d.camara, 'quién saldrá en cámara'],
+        ['reg-meta', d.meta, 'cuál es tu meta con las redes'],
+        ['reg-publicidad', d.publicidad, 'si ya has pagado publicidad o manejo de redes antes'],
+        ['reg-logo', d.logo, 'si tienes logo y fotos del negocio'],
+        ['reg-inicio', d.inicio, 'para cuándo quieres empezar'],
+        ['reg-calle', d.calle, 'la dirección del negocio'],
+        ['reg-ciudad', d.ciudad, 'la ciudad'],
+        ['reg-estado', d.estado, 'el estado'],
+        ['reg-zip', d.zip, 'el código ZIP'],
+        ['reg-telefono', d.telefono, 'tu teléfono / WhatsApp'],
+        ['reg-apertura', d.apertura, 'la hora de apertura del negocio'],
+        ['reg-cierre', d.cierre, 'la hora de cierre del negocio'],
+        ['reg-horario', d.horario, 'tu horario disponible para grabación'],
+        ['reg-pago', d.pago, 'tu método de pago preferido']
+      ];
+      for (var i = 0; i < requeridos.length; i++) {
+        if (!requeridos[i][1]) {
+          regMsg.textContent = 'Falta completar: ' + requeridos[i][2] + '.';
+          document.getElementById(requeridos[i][0]).focus();
+          return false;
+        }
       }
-      var lineas = [
-        'Nombre y apellido: ' + nombre,
-        'Negocio: ' + negocio,
-        'Rubro: ' + (val('reg-rubro') || '—'),
-        'Ciudad y estado: ' + (val('reg-ciudad') || '—'),
-        'Teléfono / WhatsApp: ' + (val('reg-telefono') || '—'),
-        'Correo: ' + (val('reg-correo') || '—'),
-        'Redes sociales del negocio: ' + (val('reg-redes') || '—'),
-        'Servicio que me interesa: ' + val('reg-servicio'),
+      if (!d.dias.length) {
+        regMsg.textContent = 'Marca al menos un día preferencial para grabar.';
+        document.getElementById('dia-lun').focus();
+        return false;
+      }
+      if (d.correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo)) {
+        regMsg.textContent = 'Revisa el correo: parece que le falta algo.';
+        document.getElementById('reg-correo').focus();
+        return false;
+      }
+      regMsg.textContent = '';
+      return true;
+    }
+    function regLineas(d) {
+      function o(v) { return v || '—'; }
+      return [
+        'REGISTRO DE CLIENTE — GUAROTONYC',
+        '',
+        'Nombre y apellido: ' + d.nombre,
+        'Nombre del negocio: ' + d.negocio,
+        'Rubro: ' + d.rubro,
+        'Servicio que me interesa: ' + d.servicio,
+        'Redes sociales del negocio: ' + o(d.redes),
+        '¿Cómo supiste de Guarotonyc?: ' + o(d.origen),
+        '¿El negocio ya está vendiendo?: ' + d.vendiendo,
+        '¿Tiene local físico?: ' + d.local,
+        '¿Quién saldrá en cámara?: ' + d.camara,
+        '¿Cuál es tu meta con las redes?: ' + d.meta,
+        '¿Ya has pagado publicidad o manejo de redes antes?: ' + d.publicidad,
+        '¿Tienes logo y fotos del negocio?: ' + d.logo,
+        '¿Para cuándo quieres empezar?: ' + d.inicio,
+        '',
+        'Dirección del negocio: ' + d.calle,
+        'Ciudad: ' + d.ciudad,
+        'Estado: ' + d.estado,
+        'ZIP: ' + d.zip,
+        'Teléfono / WhatsApp: ' + d.telefono,
+        'Correo: ' + o(d.correo),
+        'Horario del negocio: abre ' + d.apertura + ' — cierra ' + d.cierre,
+        '',
+        'Días preferenciales para grabar: ' + d.dias.join(', '),
+        'Horario disponible para grabación: ' + d.horario,
+        'Método de pago preferido: ' + d.pago,
         '',
         'Mensaje:',
-        val('reg-mensaje') || '—'
+        o(d.mensaje)
       ];
-      var asunto = 'Registro de cliente — ' + negocio;
+    }
+    regForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = regDatos();
+      if (!regValidar(d)) return;
       var mailto = 'mailto:contacto@guarotonyc.com'
-        + '?subject=' + encodeURIComponent(asunto)
-        + '&body=' + encodeURIComponent(lineas.join('\n'));
-      regMsg.textContent = 'Se abrió tu correo con el registro listo para enviar. Si no se abrió, escríbeme por WhatsApp.';
+        + '?subject=' + encodeURIComponent('Registro de cliente — ' + d.negocio)
+        + '&body=' + encodeURIComponent(regLineas(d).join('\n'));
+      regMsg.textContent = 'Se abrió tu correo con el registro listo para enviar. Si no se abrió, usa el botón de WhatsApp.';
       var enlace = document.createElement('a');
       enlace.href = mailto;
       document.body.appendChild(enlace);
       enlace.click();
       enlace.remove();
     });
-
+    document.getElementById('reg-wa').addEventListener('click', function () {
+      var d = regDatos();
+      if (!regValidar(d)) return;
+      var url = 'https://wa.me/13472858315?text=' + encodeURIComponent(regLineas(d).join('\n'));
+      regMsg.textContent = 'Se abrió WhatsApp con tu registro listo para enviar.';
+      window.open(url, '_blank', 'noopener');
+    });
     // Año actual
     document.getElementById('year').textContent = new Date().getFullYear();
   })();
