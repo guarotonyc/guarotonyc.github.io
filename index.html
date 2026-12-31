@@ -354,6 +354,26 @@
     outline:3px solid rgba(255,183,3,.45);border-color:var(--gold);
   }
   .field .hint{font-size:.86rem;color:var(--muted)}
+  .field label .opt,.field legend .opt{
+    font-family:"Public Sans",sans-serif;font-weight:600;text-transform:none;letter-spacing:0;
+    font-size:.8rem;color:var(--muted);background:var(--mist);border-radius:999px;padding:2px 10px;margin-left:6px;
+  }
+  fieldset.field{border:0;margin:0;padding:0;min-width:0}
+  .field legend{
+    font-family:"Oswald",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.05em;
+    font-size:.84rem;color:var(--navy);padding:0;margin-bottom:7px;
+  }
+  .day-chips{display:flex;flex-wrap:wrap;gap:9px}
+  .day-chip{
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:46px;
+    border:2px solid var(--line);border-radius:999px;padding:9px 16px 9px 13px;background:var(--paper);
+    font-weight:600;color:var(--ink);transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .day-chip input{width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:var(--red);flex:none;cursor:pointer}
+  .day-chip:hover{border-color:var(--gold)}
+  .day-chip:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+  .day-chip:has(input:checked) input{accent-color:var(--gold)}
+  .day-chip:has(input:focus-visible){outline:3px solid rgba(255,183,3,.55);outline-offset:2px}
   .reg-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
   .reg-actions .btn{flex:1 1 220px}
   .reg-note{margin-top:18px;font-size:.95rem;color:var(--muted);text-align:center}
@@ -872,12 +892,14 @@
         <li>Negocio</li>
         <li>Teléfono</li>
         <li>Servicio</li>
+        <li>Días para grabar · opcional</li>
+        <li>Método de pago · opcional</li>
       </ul>
       <button class="btn btn-red" type="button" data-open-registro aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
         Registrarme
       </button>
-      <p class="reg-invite-note">Toca «Registrarme» y se abre el formulario: son solo cinco datos y toma menos de un minuto. Al enviar, tu registro me llega directo y ves la confirmación en pantalla.</p>
+      <p class="reg-invite-note">Toca «Registrarme» y se abre el formulario: son solo cinco datos obligatorios y toma menos de un minuto. Si quieres, adelanta también tus días para grabar y tu método de pago preferido. Al enviar, tu registro me llega directo y ves la confirmación en pantalla.</p>
     </div>
   </div>
 </section>
@@ -887,7 +909,7 @@
   <div class="reg-modal-head">
     <div>
       <h2 id="reg-dialog-title" tabindex="-1">Registro de clientes</h2>
-      <p>Cinco datos y listo. Te respondo yo mismo para conversar y darte el precio claro, sin compromiso.</p>
+      <p>Cinco datos obligatorios y listo; los días y el método de pago son opcionales. Te respondo yo mismo para conversar y darte el precio claro, sin compromiso.</p>
     </div>
     <button class="reg-close" type="button" id="reg-close" aria-label="Cerrar el formulario de registro">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -916,10 +938,34 @@
             <option value="Entrevistas y podcast">Entrevistas y podcast</option>
           </select>
         </div>
-        <div class="field full">
+        <div class="field">
           <label for="reg-correo">Correo <span class="req" aria-hidden="true">*</span></label>
           <input id="reg-correo" name="correo" type="email" autocomplete="email" required placeholder="tu@correo.com" />
         </div>
+        <div class="field">
+          <label for="reg-pago">Método de pago preferido <span class="opt">Opcional</span></label>
+          <select id="reg-pago" name="metodo_de_pago">
+            <option value="">Elige si quieres</option>
+            <option value="Zelle">Zelle</option>
+            <option value="Efectivo">Efectivo</option>
+            <option value="Transferencia bancaria">Transferencia bancaria</option>
+            <option value="Tarjeta">Tarjeta</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+        <fieldset class="field full">
+          <legend>Días preferidos para grabar <span class="opt">Opcional</span></legend>
+          <div class="day-chips">
+            <label class="day-chip"><input type="checkbox" name="dias" value="Lunes" />Lunes</label>
+            <label class="day-chip"><input type="checkbox" name="dias" value="Martes" />Martes</label>
+            <label class="day-chip"><input type="checkbox" name="dias" value="Miércoles" />Miércoles</label>
+            <label class="day-chip"><input type="checkbox" name="dias" value="Jueves" />Jueves</label>
+            <label class="day-chip"><input type="checkbox" name="dias" value="Viernes" />Viernes</label>
+            <label class="day-chip"><input type="checkbox" name="dias" value="Sábado" />Sábado</label>
+            <label class="day-chip"><input type="checkbox" name="dias" value="Domingo" />Domingo</label>
+          </div>
+          <span class="hint">Marca los días que mejor te quedan. Sábado y domingo tienen bonus de videos gratis, según disponibilidad.</span>
+        </fieldset>
       </div>
       <div class="reg-actions">
         <button class="btn btn-red" type="submit" id="reg-submit">
@@ -955,7 +1001,7 @@
   <div class="reg-modal-head">
     <div>
       <h2 id="privacidad-title" tabindex="-1">Política de privacidad</h2>
-      <p class="legal-updated">Última actualización: 29 de diciembre de 2026.</p>
+      <p class="legal-updated">Última actualización: 31 de diciembre de 2026.</p>
     </div>
     <button class="reg-close" type="button" data-close-legal aria-label="Cerrar la política de privacidad">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -964,7 +1010,7 @@
   <div class="legal-body">
     <p><strong>Guarotonyc</strong> es la marca de <strong>Evelio Goyo</strong>, con base en Newark, New Jersey. Esta política explica qué datos personales recoge esta página y para qué se usan. Para cualquier duda, escribe a <a href="mailto:contacto@guarotonyc.com">contacto@guarotonyc.com</a>.</p>
     <h3>Qué datos pide el formulario</h3>
-    <p>El registro de clientes pide solo cinco datos:</p>
+    <p>El registro de clientes pide cinco datos obligatorios:</p>
     <ul>
       <li>Nombre y apellido.</li>
       <li>Nombre del negocio.</li>
@@ -972,6 +1018,7 @@
       <li>Servicio de interés.</li>
       <li>Correo electrónico.</li>
     </ul>
+    <p>Y dos datos opcionales, solo si quieres adelantarlos: tus días preferidos para grabar y tu método de pago preferido.</p>
     <p>No se piden datos de pago por esta página: ningún cobro se hace aquí.</p>
     <h3>Para qué se usan</h3>
     <p>Tus datos se usan <strong>solo para contactarte y coordinar el servicio que pediste</strong>: responder tu registro, conversar sobre tu negocio y darte el precio. No se usan para enviarte publicidad no solicitada.</p>
@@ -1170,10 +1217,14 @@
     var regMsg = document.getElementById('reg-msg');
     function regVal(id) { return document.getElementById(id).value.trim(); }
     function regDatos() {
+      var diasMarcados = regForm.querySelectorAll('input[name="dias"]:checked');
+      var dias = [];
+      for (var i = 0; i < diasMarcados.length; i++) dias.push(diasMarcados[i].value);
       return {
         nombre: regVal('reg-nombre'), negocio: regVal('reg-negocio'),
         telefono: regVal('reg-telefono'), servicio: regVal('reg-servicio'),
-        correo: regVal('reg-correo')
+        correo: regVal('reg-correo'), pago: regVal('reg-pago'),
+        dias: dias.join(', ')
       };
     }
     function regValidar(d) {
@@ -1200,7 +1251,7 @@
       return true;
     }
     function regLineas(d) {
-      return [
+      var lineas = [
         'REGISTRO DE CLIENTE — GUAROTONYC',
         '',
         'Nombre y apellido: ' + d.nombre,
@@ -1209,6 +1260,9 @@
         'Servicio que me interesa: ' + d.servicio,
         'Correo: ' + d.correo
       ];
+      if (d.dias) lineas.push('Días preferidos para grabar: ' + d.dias);
+      if (d.pago) lineas.push('Método de pago preferido: ' + d.pago);
+      return lineas;
     }
     var regSubmit = document.getElementById('reg-submit');
     var regSubmitLabel = document.getElementById('reg-submit-label');
@@ -1255,7 +1309,9 @@
         'Nombre del negocio': d.negocio,
         'Teléfono / WhatsApp': d.telefono,
         'Servicio que le interesa': d.servicio,
-        'Correo': d.correo
+        'Correo': d.correo,
+        'Días preferidos para grabar': o(d.dias),
+        'Método de pago preferido': o(d.pago)
       };
       regEnviando = true;
       regSubmit.disabled = true;
